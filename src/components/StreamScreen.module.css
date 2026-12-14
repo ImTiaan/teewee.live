@@ -40,6 +40,14 @@
     --pill-shadow: rgba(243, 106, 120, 0.22);
 }
 
+.xmasTheme {
+    --screen-background: #04090f;
+    --logo-glow: rgba(255, 208, 118, 0.22);
+    --pill-hover: rgba(255, 92, 96, 0.12);
+    --pill-border-hover: rgba(255, 208, 118, 0.4);
+    --pill-shadow: rgba(255, 196, 92, 0.22);
+}
+
 /* Background is now handled by AnimatedBackground component, but we keep container for layout */
 
 .content {
@@ -89,6 +97,12 @@
     filter:
         drop-shadow(0 0 10px rgba(201, 52, 155, 0.18))
         drop-shadow(0 0 22px rgba(243, 106, 120, 0.28));
+}
+
+.logoXmas {
+    filter:
+        drop-shadow(0 0 10px rgba(255, 208, 118, 0.24))
+        drop-shadow(0 0 26px rgba(255, 92, 96, 0.2));
 }
 
 .logoPlaceholder {

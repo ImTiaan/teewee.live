@@ -1,7 +1,7 @@
 import styles from './AnimatedBackground.module.css';
 
 interface AnimatedBackgroundProps {
-  variant?: 'green' | 'red' | 'gta';
+  variant?: 'green' | 'red' | 'gta' | 'xmas';
 }
 
 export default function AnimatedBackground({
@@ -12,7 +12,9 @@ export default function AnimatedBackground({
       ? styles.redTheme
       : variant === 'gta'
         ? styles.gtaTheme
-        : styles.greenTheme;
+        : variant === 'xmas'
+          ? styles.xmasTheme
+          : styles.greenTheme;
 
   return (
     <div className={`${styles.container} ${themeClass}`}>
@@ -21,6 +23,17 @@ export default function AnimatedBackground({
       </div>
       <div className={styles.glowPulse}></div>
       <div className={styles.horizonGlow}></div>
+      <div className={styles.snowField}>
+        <div className={`${styles.snowLayer} ${styles.snowBack}`}></div>
+        <div className={`${styles.snowLayer} ${styles.snowMid}`}></div>
+        <div className={`${styles.snowLayer} ${styles.snowFront}`}></div>
+      </div>
+      <div className={styles.fairyLights}>
+        <div className={`${styles.fairyEdge} ${styles.fairyTop}`}></div>
+        <div className={`${styles.fairyEdge} ${styles.fairyRight}`}></div>
+        <div className={`${styles.fairyEdge} ${styles.fairyBottom}`}></div>
+        <div className={`${styles.fairyEdge} ${styles.fairyLeft}`}></div>
+      </div>
     </div>
   );
 }
