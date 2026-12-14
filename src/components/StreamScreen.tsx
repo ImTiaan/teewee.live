@@ -5,7 +5,7 @@ import AnimatedBackground from './AnimatedBackground';
 
 interface StreamScreenProps {
   title: string;
-  variant?: 'green' | 'red' | 'gta';
+  variant?: 'green' | 'red' | 'gta' | 'xmas';
 }
 
 export default function StreamScreen({
@@ -17,14 +17,18 @@ export default function StreamScreen({
       ? styles.redTheme
       : variant === 'gta'
         ? styles.gtaTheme
-        : styles.greenTheme;
+        : variant === 'xmas'
+          ? styles.xmasTheme
+          : styles.greenTheme;
 
   const logoClass =
     variant === 'red'
       ? styles.logoRed
       : variant === 'gta'
         ? styles.logoGta
-        : styles.logoGreen;
+        : variant === 'xmas'
+          ? styles.logoXmas
+          : styles.logoGreen;
 
   return (
     <div className={`${styles.container} ${themeClass}`}>

@@ -54,6 +54,22 @@
         var(--background-base);
 }
 
+.xmasTheme {
+    --background-base: #04090f;
+    --background-glow: rgba(255, 196, 92, 0.14);
+    --burst-colour: rgba(214, 236, 255, 0.85);
+    --grain-opacity: 0.05;
+    --fairy-gold: rgba(255, 208, 118, 0.95);
+    --fairy-red: rgba(255, 92, 96, 0.9);
+}
+
+.xmasTheme.container {
+    background:
+        radial-gradient(circle at 50% 48%, rgba(255, 196, 92, 0.15) 0%, rgba(0, 0, 0, 0) 40%),
+        radial-gradient(circle at 50% 100%, rgba(178, 26, 48, 0.2) 0%, rgba(0, 0, 0, 0) 46%),
+        var(--background-base);
+}
+
 :global(:root) {
     --teewee-spin-duration: 120s;
 }
@@ -150,6 +166,161 @@
     }
 }
 
+.snowField {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.xmasTheme .snowField {
+    display: block;
+}
+
+/* Each layer translates by exactly one background tile height, so the loop is seamless. */
+.snowLayer {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    top: calc(-1 * var(--snow-tile));
+    height: calc(100% + var(--snow-tile));
+    background-repeat: repeat;
+    background-size: var(--snow-tile) var(--snow-tile);
+    animation: snowfall var(--snow-duration) linear infinite;
+    will-change: transform;
+}
+
+.snowBack {
+    --snow-tile: 640px;
+    --snow-duration: 34s;
+    --flake-size: 1.6px;
+    --flake-colour: rgba(214, 232, 255, 0.45);
+    animation-delay: -6s;
+    background-image:
+        radial-gradient(circle var(--flake-size) at 8% 12%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 34% 6%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 58% 22%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 88% 10%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 20% 46%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 46% 38%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 74% 54%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 12% 72%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 62% 78%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 92% 88%, var(--flake-colour) 0%, transparent 100%);
+}
+
+.snowMid {
+    --snow-tile: 440px;
+    --snow-duration: 22s;
+    --flake-size: 2.1px;
+    --flake-colour: rgba(232, 242, 255, 0.65);
+    animation-delay: -11s;
+    background-image:
+        radial-gradient(circle var(--flake-size) at 12% 14%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 52% 8%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 82% 34%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 28% 58%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 66% 70%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 6% 88%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 94% 92%, var(--flake-colour) 0%, transparent 100%);
+}
+
+.snowFront {
+    --snow-tile: 280px;
+    --snow-duration: 14s;
+    --flake-size: 3px;
+    --flake-colour: rgba(255, 255, 255, 0.9);
+    animation-delay: -3s;
+    background-image:
+        radial-gradient(circle var(--flake-size) at 18% 18%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 72% 30%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 40% 66%, var(--flake-colour) 0%, transparent 100%),
+        radial-gradient(circle var(--flake-size) at 88% 82%, var(--flake-colour) 0%, transparent 100%);
+}
+
+@keyframes snowfall {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, var(--snow-tile), 0);
+    }
+}
+
+.fairyLights {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.xmasTheme .fairyLights {
+    display: block;
+}
+
+.fairyEdge {
+    position: absolute;
+    background-repeat: repeat;
+    animation: fairyTwinkle 3.4s ease-in-out infinite;
+}
+
+.fairyTop,
+.fairyBottom {
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-size: 56px 20px;
+    background-image:
+        radial-gradient(circle 4px at 10px 50%, var(--fairy-gold) 0%, transparent 100%),
+        radial-gradient(circle 1.6px at 10px 50%, rgba(255, 255, 255, 0.95) 0%, transparent 100%),
+        radial-gradient(circle 4px at 38px 50%, var(--fairy-red) 0%, transparent 100%),
+        radial-gradient(circle 1.6px at 38px 50%, rgba(255, 255, 255, 0.95) 0%, transparent 100%);
+}
+
+.fairyLeft,
+.fairyRight {
+    top: 0;
+    height: 100%;
+    width: 20px;
+    background-size: 20px 56px;
+    background-image:
+        radial-gradient(circle 4px at 50% 10px, var(--fairy-gold) 0%, transparent 100%),
+        radial-gradient(circle 1.6px at 50% 10px, rgba(255, 255, 255, 0.95) 0%, transparent 100%),
+        radial-gradient(circle 4px at 50% 38px, var(--fairy-red) 0%, transparent 100%),
+        radial-gradient(circle 1.6px at 50% 38px, rgba(255, 255, 255, 0.95) 0%, transparent 100%);
+}
+
+.fairyTop {
+    top: 0;
+}
+
+.fairyRight {
+    right: 0;
+    animation-delay: -0.9s;
+}
+
+.fairyBottom {
+    bottom: 0;
+    animation-delay: -1.7s;
+}
+
+.fairyLeft {
+    left: 0;
+    animation-delay: -2.5s;
+}
+
+@keyframes fairyTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
 .container::after {
     content: "";
     position: absolute;
@@ -203,6 +374,11 @@
 
     .gtaTheme .glowPulse,
     .gtaTheme .horizonGlow {
+        animation: none;
+    }
+
+    .snowLayer,
+    .fairyEdge {
         animation: none;
     }
 }
